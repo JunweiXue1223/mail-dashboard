@@ -1,0 +1,14 @@
+# Secrets & personal data - never commit
+.env
+data/
+credentials.json
+token.json
+*.db
+*.sqlite
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

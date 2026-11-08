@@ -1,0 +1,27 @@
+# Email categories. Add a new one here; no code change needed.
+# `key` is stored in the database, `description` is what the model reads.
+categories:
+  - key: job
+    name: Job tracker
+    description: >
+      Job applications and recruiting: application confirmations, online assessments,
+      interview invitations, offers, rejections, recruiter outreach. NOT generic
+      job-board newsletters with many unrelated listings (those are ads).
+  - key: rent
+    name: House rent
+    description: >
+      Renting a place to live: listings you enquired about, agent or landlord replies,
+      inspection/viewing times, applications, leases, bond, rent payments.
+  - key: personal
+    name: Personal info
+    description: >
+      Personal accounts and records: banking, bills, government, university admin,
+      insurance, security alerts, verification codes, receipts for your own purchases.
+  - key: ads
+    name: Ads
+    description: >
+      Marketing and promotions: newsletters, sales, coupons, product announcements,
+      mass mailings you did not specifically request a reply to.
+  - key: other
+    name: Other
+    description: Anything that does not clearly fit the categories above.
