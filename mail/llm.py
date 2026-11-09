@@ -21,7 +21,12 @@ def get_client() -> genai.Client:
     return genai.Client()  # reads GEMINI_API_KEY from the environment (.env)
 
 
-def generate_structured(model: str, system: str, prompt: str, schema: type[T]) -> T:
+def thinking(level: str | None) -> types.ThinkingConfig | None:
+    return types.ThinkingConfig(thinking_level=level.upper()) if level else None
+
+
+def generate_structured(model: str, system: str, prompt: str, schema: type[T],
+                        thinking_level: str | None = None) -> T:
     """One call, output constrained to `schema` and returned as a validated Pydantic object."""
     resp = get_client().models.generate_content(
         model=model,
@@ -30,7 +35,7 @@ def generate_structured(model: str, system: str, prompt: str, schema: type[T]) -
             system_instruction=system,
             response_mime_type="application/json",
             response_schema=schema,
-            temperature=0,
+            thinking_config=thinking(thinking_level),
         ),
     )
     if isinstance(resp.parsed, schema):

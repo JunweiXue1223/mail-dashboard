@@ -16,8 +16,8 @@ from typing import Callable
 from google.genai import types
 
 from . import db
-from .config import AGENT_MODEL, load_categories
-from .llm import get_client
+from .config import AGENT_MODEL, AGENT_THINKING, load_categories
+from .llm import get_client, thinking
 
 MAX_STEPS = 8
 BODY_LIMIT_FOR_AGENT = 1500
@@ -122,7 +122,7 @@ def ask(conn, history: list[types.Content], question: str,
         system_instruction=system_prompt(),
         tools=[types.Tool(function_declarations=DECLARATIONS)],
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
-        temperature=0,
+        thinking_config=thinking(AGENT_THINKING),
     )
     history.append(types.Content(role="user", parts=[types.Part.from_text(text=question)]))
 

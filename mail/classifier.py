@@ -5,7 +5,7 @@ from typing import Callable, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-from .config import CLASSIFY_MODEL, load_categories
+from .config import CLASSIFY_MODEL, CLASSIFY_THINKING, load_categories
 
 
 class JobDetails(BaseModel):
@@ -73,7 +73,9 @@ def classify(email: dict, categories: list[dict] | None = None,
     """Classify with the model; unknown category keys fall back to 'other'."""
     categories = categories or load_categories()
     if llm is None:
-        from .llm import generate_structured as llm
+        from functools import partial
+        from .llm import generate_structured
+        llm = partial(generate_structured, thinking_level=CLASSIFY_THINKING)
     result = llm(model, build_system_prompt(categories), build_prompt(email), Classification)
     keys = {c["key"] for c in categories}
     if result.category not in keys:
