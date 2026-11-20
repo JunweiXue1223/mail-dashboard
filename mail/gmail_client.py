@@ -15,6 +15,10 @@ from .config import CREDENTIALS_PATH, TOKEN_PATH
 # Read-only: this app can never send, delete or modify mail.
 SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
 
+# googleapiclient retries 429s and 403 rateLimitExceeded with exponential backoff.
+# Gmail's per-user quota is easy to hit when fetching many messages in a row.
+API_RETRIES = 6
+
 
 def get_service():
     """Return an authorised Gmail service. Opens a browser for sign-in the first time."""
@@ -49,7 +53,7 @@ def list_message_ids(service, query: str = "", max_results: int = 200) -> list[s
                 maxResults=min(500, max_results - len(ids)),
                 pageToken=page_token,
             )
-            .execute()
+            .execute(num_retries=API_RETRIES)
         )
         ids += [m["id"] for m in resp.get("messages", [])]
         page_token = resp.get("nextPageToken")
@@ -59,7 +63,12 @@ def list_message_ids(service, query: str = "", max_results: int = 200) -> list[s
 
 
 def get_message(service, msg_id: str) -> dict:
-    raw = service.users().messages().get(userId="me", id=msg_id, format="full").execute()
+    raw = (
+        service.users()
+        .messages()
+        .get(userId="me", id=msg_id, format="full")
+        .execute(num_retries=API_RETRIES)
+    )
     return parse_message(raw)
 
 

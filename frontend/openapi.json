@@ -1,0 +1,2042 @@
+{
+  "components": {
+    "schemas": {
+      "BehavioralQuestion": {
+        "properties": {
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "resume_evidence": {
+            "description": "Phrase copied verbatim from the resume (project, role or achievement) that this answer is built on. Never invent experience.",
+            "title": "Resume Evidence",
+            "type": "string"
+          },
+          "star": {
+            "$ref": "#/components/schemas/StarOutline"
+          }
+        },
+        "required": [
+          "question",
+          "resume_evidence",
+          "star"
+        ],
+        "title": "BehavioralQuestion",
+        "type": "object"
+      },
+      "Body_ingest_eml_file_api_v1_emails_ingest_eml_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "description": "RFC 822 message (.eml)",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_ingest_eml_file_api_v1_emails_ingest_eml_post",
+        "type": "object"
+      },
+      "Body_upload_resume_api_v1_me_resume_file_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_resume_api_v1_me_resume_file_post",
+        "type": "object"
+      },
+      "EmailCategory": {
+        "enum": [
+          "job_hunt",
+          "housing",
+          "personal",
+          "promotional",
+          "spam"
+        ],
+        "title": "EmailCategory",
+        "type": "string"
+      },
+      "EmailIngestRequest": {
+        "description": "POST /api/v1/emails/ingest: either a raw RFC 822 message or pre-parsed fields.\n\nWhen raw_eml is given, headers and body are parsed from it and the other fields\nonly fill gaps. Email content is untrusted input end to end.",
+        "properties": {
+          "body_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body Html"
+          },
+          "body_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body Text"
+          },
+          "message_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Id"
+          },
+          "raw_eml": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Full .eml source",
+            "title": "Raw Eml"
+          },
+          "received_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received At"
+          },
+          "sender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sender"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          }
+        },
+        "title": "EmailIngestRequest",
+        "type": "object"
+      },
+      "EmailIngestResponse": {
+        "properties": {
+          "duplicate": {
+            "description": "True if this Message-ID was already ingested",
+            "title": "Duplicate",
+            "type": "boolean"
+          },
+          "email_log_id": {
+            "format": "uuid",
+            "title": "Email Log Id",
+            "type": "string"
+          },
+          "processing_status": {
+            "$ref": "#/components/schemas/ProcessingStatus"
+          }
+        },
+        "required": [
+          "email_log_id",
+          "processing_status",
+          "duplicate"
+        ],
+        "title": "EmailIngestResponse",
+        "type": "object"
+      },
+      "EmailLogDetail": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EmailCategory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cleaned_body": {
+            "title": "Cleaned Body",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "extraction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobExtraction"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gmail_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gmail Id"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Id"
+          },
+          "processing_status": {
+            "$ref": "#/components/schemas/ProcessingStatus"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          },
+          "sender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sender"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          }
+        },
+        "required": [
+          "id",
+          "job_id",
+          "sender",
+          "subject",
+          "category",
+          "processing_status",
+          "extraction",
+          "received_at",
+          "cleaned_body",
+          "error"
+        ],
+        "title": "EmailLogDetail",
+        "type": "object"
+      },
+      "EmailLogRead": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EmailCategory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "extraction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobExtraction"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gmail_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gmail Id"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Id"
+          },
+          "processing_status": {
+            "$ref": "#/components/schemas/ProcessingStatus"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          },
+          "sender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sender"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          }
+        },
+        "required": [
+          "id",
+          "job_id",
+          "sender",
+          "subject",
+          "category",
+          "processing_status",
+          "extraction",
+          "received_at"
+        ],
+        "title": "EmailLogRead",
+        "type": "object"
+      },
+      "ExtractedStatus": {
+        "description": "What a single email says about an application (LLM extractor output).",
+        "enum": [
+          "applied",
+          "oa_received",
+          "interview_invitation",
+          "rejected",
+          "offer"
+        ],
+        "title": "ExtractedStatus",
+        "type": "string"
+      },
+      "GmailStatus": {
+        "properties": {
+          "authorized": {
+            "title": "Authorized",
+            "type": "boolean"
+          },
+          "configured": {
+            "title": "Configured",
+            "type": "boolean"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hint"
+          },
+          "last_result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncResultRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_synced_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Synced At"
+          },
+          "running": {
+            "title": "Running",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "configured",
+          "authorized",
+          "running",
+          "last_synced_at",
+          "last_result",
+          "hint"
+        ],
+        "title": "GmailStatus",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "InterviewPrepContent": {
+        "description": "Layer 3 output; stored as interview_preps.questions_and_answers.",
+        "properties": {
+          "behavioral_questions": {
+            "items": {
+              "$ref": "#/components/schemas/BehavioralQuestion"
+            },
+            "maxItems": 5,
+            "minItems": 3,
+            "title": "Behavioral Questions",
+            "type": "array"
+          },
+          "technical_questions": {
+            "items": {
+              "$ref": "#/components/schemas/TechnicalQuestion"
+            },
+            "maxItems": 5,
+            "minItems": 3,
+            "title": "Technical Questions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "behavioral_questions",
+          "technical_questions"
+        ],
+        "title": "InterviewPrepContent",
+        "type": "object"
+      },
+      "InterviewPrepRead": {
+        "properties": {
+          "company_insights": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Insights"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "job_id": {
+            "format": "uuid",
+            "title": "Job Id",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "practice_notes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Practice Notes",
+            "type": "object"
+          },
+          "questions_and_answers": {
+            "$ref": "#/components/schemas/InterviewPrepContent"
+          }
+        },
+        "required": [
+          "id",
+          "job_id",
+          "questions_and_answers",
+          "company_insights",
+          "model",
+          "created_at"
+        ],
+        "title": "InterviewPrepRead",
+        "type": "object"
+      },
+      "JobCreate": {
+        "description": "POST /api/v1/jobs: add an application by hand (e.g. one applied to outside email).",
+        "properties": {
+          "action_required": {
+            "default": false,
+            "title": "Action Required",
+            "type": "boolean"
+          },
+          "action_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action Summary"
+          },
+          "company_name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Company Name",
+            "type": "string"
+          },
+          "current_status": {
+            "$ref": "#/components/schemas/JobStatus",
+            "default": "applied"
+          },
+          "deadline_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline At"
+          },
+          "position_title": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Position Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_name",
+          "position_title"
+        ],
+        "title": "JobCreate",
+        "type": "object"
+      },
+      "JobExtraction": {
+        "description": "Layer 2: what one job_hunt email says about one application.",
+        "properties": {
+          "action_required": {
+            "description": "True if the candidate must do something (book a slot, take an OA, reply)",
+            "title": "Action Required",
+            "type": "boolean"
+          },
+          "action_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "One sentence on what to do and by when; null if nothing",
+            "title": "Action Summary"
+          },
+          "company_name": {
+            "description": "Hiring company, not the ATS vendor",
+            "minLength": 1,
+            "title": "Company Name",
+            "type": "string"
+          },
+          "deadline_or_interview_time": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ISO 8601 datetime of the OA deadline or interview start, with timezone offset if the email states one; null if no specific time is given",
+            "title": "Deadline Or Interview Time"
+          },
+          "position_title": {
+            "description": "Role title as written in the email",
+            "minLength": 1,
+            "title": "Position Title",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ExtractedStatus",
+            "description": "Application stage this email indicates"
+          }
+        },
+        "required": [
+          "company_name",
+          "position_title",
+          "status",
+          "action_required"
+        ],
+        "title": "JobExtraction",
+        "type": "object"
+      },
+      "JobRead": {
+        "properties": {
+          "action_required": {
+            "title": "Action Required",
+            "type": "boolean"
+          },
+          "action_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action Summary"
+          },
+          "company_name": {
+            "title": "Company Name",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "current_status": {
+            "$ref": "#/components/schemas/JobStatus"
+          },
+          "deadline_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "position_title": {
+            "title": "Position Title",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "company_name",
+          "position_title",
+          "current_status",
+          "action_required",
+          "action_summary",
+          "deadline_at",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "JobRead",
+        "type": "object"
+      },
+      "JobStatus": {
+        "description": "Kanban column a job sits in.",
+        "enum": [
+          "applied",
+          "oa",
+          "interview",
+          "offer",
+          "rejected"
+        ],
+        "title": "JobStatus",
+        "type": "string"
+      },
+      "JobUpdate": {
+        "description": "PATCH /api/v1/jobs/{id}: manual Kanban moves and edits (bypasses advance_status).\n\nOnly fields present in the body change; send null to clear action_summary/deadline_at.",
+        "properties": {
+          "action_required": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action Required"
+          },
+          "action_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action Summary"
+          },
+          "company_name": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Name"
+          },
+          "current_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deadline_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline At"
+          },
+          "position_title": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Position Title"
+          }
+        },
+        "title": "JobUpdate",
+        "type": "object"
+      },
+      "PracticeNotesUpdate": {
+        "description": "Merged into the stored notes; an empty string deletes that note.",
+        "properties": {
+          "notes": {
+            "patternProperties": {
+              "^[bt][0-4]$": {
+                "maxLength": 10000,
+                "type": "string"
+              }
+            },
+            "title": "Notes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "notes"
+        ],
+        "title": "PracticeNotesUpdate",
+        "type": "object"
+      },
+      "ProcessingStatus": {
+        "description": "Lifecycle of an ingested email through the pipeline. failed rows are retried.",
+        "enum": [
+          "pending",
+          "done",
+          "failed"
+        ],
+        "title": "ProcessingStatus",
+        "type": "string"
+      },
+      "ResumeRead": {
+        "properties": {
+          "has_embedding": {
+            "title": "Has Embedding",
+            "type": "boolean"
+          },
+          "resume_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resume Text"
+          }
+        },
+        "required": [
+          "resume_text",
+          "has_embedding"
+        ],
+        "title": "ResumeRead",
+        "type": "object"
+      },
+      "ResumeUpdate": {
+        "properties": {
+          "resume_text": {
+            "minLength": 1,
+            "title": "Resume Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resume_text"
+        ],
+        "title": "ResumeUpdate",
+        "type": "object"
+      },
+      "RetryFailedResponse": {
+        "properties": {
+          "queued": {
+            "title": "Queued",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "queued"
+        ],
+        "title": "RetryFailedResponse",
+        "type": "object"
+      },
+      "StarOutline": {
+        "properties": {
+          "action": {
+            "description": "The steps the candidate took. Restate only what the resume says about this item; for any detail it does not state, write a bracketed prompt for the candidate, e.g. [which caching pattern you chose].",
+            "title": "Action",
+            "type": "string"
+          },
+          "result": {
+            "description": "The outcome, using only figures that appear in the resume. Restate only what the resume says about this item; for any detail it does not state, write a bracketed prompt for the candidate, e.g. [which caching pattern you chose].",
+            "title": "Result",
+            "type": "string"
+          },
+          "situation": {
+            "description": "The project or role and the problem. Restate only what the resume says about this item; for any detail it does not state, write a bracketed prompt for the candidate, e.g. [which caching pattern you chose].",
+            "title": "Situation",
+            "type": "string"
+          },
+          "task": {
+            "description": "What the candidate was responsible for. Restate only what the resume says about this item; for any detail it does not state, write a bracketed prompt for the candidate, e.g. [which caching pattern you chose].",
+            "title": "Task",
+            "type": "string"
+          }
+        },
+        "required": [
+          "situation",
+          "task",
+          "action",
+          "result"
+        ],
+        "title": "StarOutline",
+        "type": "object"
+      },
+      "SyncResultRead": {
+        "properties": {
+          "already_had": {
+            "title": "Already Had",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "failed": {
+            "title": "Failed",
+            "type": "integer"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "listed": {
+            "title": "Listed",
+            "type": "integer"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          },
+          "new": {
+            "title": "New",
+            "type": "integer"
+          },
+          "processed": {
+            "title": "Processed",
+            "type": "integer"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode",
+          "started_at",
+          "finished_at",
+          "listed",
+          "already_had",
+          "skipped",
+          "new",
+          "processed",
+          "failed",
+          "error"
+        ],
+        "title": "SyncResultRead",
+        "type": "object"
+      },
+      "TechnicalQuestion": {
+        "properties": {
+          "answer_guidelines": {
+            "description": "Key points a strong answer covers",
+            "items": {
+              "type": "string"
+            },
+            "title": "Answer Guidelines",
+            "type": "array"
+          },
+          "focus_area": {
+            "description": "Skill or topic being tested, e.g. 'SQL indexing'",
+            "title": "Focus Area",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "focus_area",
+          "answer_guidelines"
+        ],
+        "title": "TechnicalQuestion",
+        "type": "object"
+      },
+      "UserRead": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "has_resume": {
+            "title": "Has Resume",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "has_resume"
+        ],
+        "title": "UserRead",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Job Tracker & Mail Agent",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/emails": {
+      "get": {
+        "operationId": "list_emails_api_v1_emails_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/EmailCategory"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "in": "query",
+            "name": "processing_status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ProcessingStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Processing Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "job_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Job Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EmailLogRead"
+                  },
+                  "title": "Response List Emails Api V1 Emails Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Email log feed, newest first",
+        "tags": [
+          "emails"
+        ]
+      }
+    },
+    "/api/v1/emails/ingest": {
+      "post": {
+        "operationId": "ingest_api_v1_emails_ingest_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-ingest-token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Ingest-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailIngestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailIngestResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ingest one email (raw .eml text or parsed fields); processed in the background",
+        "tags": [
+          "emails"
+        ]
+      }
+    },
+    "/api/v1/emails/ingest/eml": {
+      "post": {
+        "operationId": "ingest_eml_file_api_v1_emails_ingest_eml_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-ingest-token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Ingest-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_ingest_eml_file_api_v1_emails_ingest_eml_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailIngestResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upload a .eml file",
+        "tags": [
+          "emails"
+        ]
+      }
+    },
+    "/api/v1/emails/retry-failed": {
+      "post": {
+        "operationId": "retry_failed_api_v1_emails_retry_failed_post",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetryFailedResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Re-run every failed email (e.g. after a rate limit), resuming where each stopped",
+        "tags": [
+          "emails"
+        ]
+      }
+    },
+    "/api/v1/emails/{email_id}": {
+      "get": {
+        "operationId": "get_email_api_v1_emails__email_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Email Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailLogDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Email",
+        "tags": [
+          "emails"
+        ]
+      }
+    },
+    "/api/v1/emails/{email_id}/reprocess": {
+      "post": {
+        "operationId": "reprocess_email_api_v1_emails__email_id__reprocess_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Email Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "reset",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Reset",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailIngestResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run the pipeline again (reset=true also discards the stored category/extraction)",
+        "tags": [
+          "emails"
+        ]
+      }
+    },
+    "/api/v1/gmail/status": {
+      "get": {
+        "operationId": "status_api_v1_gmail_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GmailStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "gmail"
+        ]
+      }
+    },
+    "/api/v1/gmail/sync": {
+      "post": {
+        "operationId": "sync_api_v1_gmail_sync_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "full",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Full",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GmailStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fetch new Gmail messages and process them",
+        "tags": [
+          "gmail"
+        ]
+      }
+    },
+    "/api/v1/interview-preps/{prep_id}/notes": {
+      "patch": {
+        "operationId": "update_notes_api_v1_interview_preps__prep_id__notes_patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "prep_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Prep Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PracticeNotesUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewPrepRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Merge practice notes (empty string deletes)",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/v1/jobs": {
+      "get": {
+        "operationId": "list_jobs_api_v1_jobs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/JobStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/JobRead"
+                  },
+                  "title": "Response List Jobs Api V1 Jobs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "All jobs; the frontend groups them into Kanban columns by status",
+        "tags": [
+          "jobs"
+        ]
+      },
+      "post": {
+        "operationId": "create_job_api_v1_jobs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Job",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "delete": {
+        "description": "Its emails stay in the log (job_id becomes null); its interview preps are deleted.",
+        "operationId": "delete_job_api_v1_jobs__job_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Job",
+        "tags": [
+          "jobs"
+        ]
+      },
+      "get": {
+        "operationId": "get_job_api_v1_jobs__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Job",
+        "tags": [
+          "jobs"
+        ]
+      },
+      "patch": {
+        "operationId": "update_job_api_v1_jobs__job_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Move a card or edit a job (sets status directly)",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/v1/jobs/{job_id}/interview-prep": {
+      "get": {
+        "operationId": "list_preps_api_v1_jobs__job_id__interview_prep_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InterviewPrepRead"
+                  },
+                  "title": "Response List Preps Api V1 Jobs  Job Id  Interview Prep Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Prep sets for a job, newest first",
+        "tags": [
+          "jobs"
+        ]
+      },
+      "post": {
+        "operationId": "create_prep_api_v1_jobs__job_id__interview_prep_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewPrepRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Generate a new prep set now (synchronous: one search + one or two LLM calls)",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "get_me_api_v1_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Me",
+        "tags": [
+          "user"
+        ]
+      }
+    },
+    "/api/v1/me/resume": {
+      "get": {
+        "operationId": "get_resume_api_v1_me_resume_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumeRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Resume",
+        "tags": [
+          "user"
+        ]
+      },
+      "put": {
+        "operationId": "put_resume_api_v1_me_resume_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResumeUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set the resume from pasted text",
+        "tags": [
+          "user"
+        ]
+      }
+    },
+    "/api/v1/me/resume/file": {
+      "post": {
+        "operationId": "upload_resume_api_v1_me_resume_file_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_resume_api_v1_me_resume_file_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upload the resume as .pdf, .txt or .md",
+        "tags": [
+          "user"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      }
+                    ]
+                  },
+                  "title": "Response Health Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "meta"
+        ]
+      }
+    }
+  }
+}

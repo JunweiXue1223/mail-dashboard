@@ -1,0 +1,44 @@
+# Local stack for the job tracker (backend/). The Streamlit dashboard does not use it.
+#   docker compose up -d db redis        # just the infrastructure
+#   docker compose up --build            # infrastructure + API
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: jobtracker
+      POSTGRES_PASSWORD: jobtracker
+      POSTGRES_DB: jobtracker
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobtracker"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  backend:
+    build: ./backend
+    # The image doesn't migrate on start (see backend/Dockerfile); do it here for local runs.
+    command: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://jobtracker:jobtracker@db:5432/jobtracker
+      REDIS_URL: redis://redis:6379/0
+      # Gmail OAuth files stay on the host (never baked into the image). Sign in on the
+      # host first: cd backend && .venv/bin/python -m app.cli gmail-auth
+      GMAIL_CREDENTIALS_PATH: /data/credentials.json
+      GMAIL_TOKEN_PATH: /data/token.json
+    volumes:
+      - ./data:/data  # writable: refreshed tokens are saved back to token.json
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  # frontend (Next.js) is added with the UI step.
+
+volumes:
+  pgdata:

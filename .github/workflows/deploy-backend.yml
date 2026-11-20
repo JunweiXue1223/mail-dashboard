@@ -1,0 +1,87 @@
+# Build the backend image, migrate the database once, then roll out Cloud Run.
+# Setup (one time): docs/deploy-cloud.md. Until the GCP_* repository variables exist this
+# workflow skips the deploy job, so CI keeps working on forks and before setup.
+name: Deploy backend
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/deploy-backend.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false # never interrupt a migration
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    if: vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write # Workload Identity Federation: no service-account key in GitHub
+    env:
+      REGION: ${{ vars.GCP_REGION }}
+      IMAGE: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.GCP_AR_REPO }}/backend:${{ github.sha }}
+      SERVICE: ${{ vars.CLOUD_RUN_SERVICE || 'jobtracker-api' }}
+      MIGRATE_JOB: ${{ vars.CLOUD_RUN_MIGRATE_JOB || 'jobtracker-migrate' }}
+      RUNTIME_SA: ${{ vars.GCP_RUNTIME_SA }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build and push image
+        run: |
+          gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+          docker build -t "$IMAGE" backend
+          docker push "$IMAGE"
+
+      - name: Run migrations (Cloud Run Job)
+        run: |
+          gcloud run jobs deploy "$MIGRATE_JOB" \
+            --image "$IMAGE" --region "$REGION" \
+            --service-account "$RUNTIME_SA" \
+            --command alembic --args upgrade,head \
+            --set-secrets DATABASE_URL=database-url:latest \
+            --max-retries 0 --task-timeout 300
+          gcloud run jobs execute "$MIGRATE_JOB" --region "$REGION" --wait
+
+      - name: Deploy service
+        run: |
+          secrets="DATABASE_URL=database-url:latest,GEMINI_API_KEY=gemini-api-key:latest"
+          secrets+=",API_TOKEN=api-token:latest,INGEST_TOKEN=ingest-token:latest"
+          secrets+=",/secrets/gmail-credentials/credentials.json=gmail-credentials:latest"
+          secrets+=",/secrets/gmail-token/token.json=gmail-token:latest"
+          if [ "${{ vars.USE_TAVILY }}" = "true" ]; then
+            secrets+=",TAVILY_API_KEY=tavily-api-key:latest"
+          fi
+          envs="GMAIL_CREDENTIALS_PATH=/secrets/gmail-credentials/credentials.json"
+          envs+=",GMAIL_TOKEN_PATH=/secrets/gmail-token/token.json"
+          envs+=",DEFAULT_USER_EMAIL=${{ vars.DEFAULT_USER_EMAIL }}"
+          # --no-cpu-throttling: ingest, retries and Gmail sync run as background tasks after
+          #   the 202 response; with throttled CPU they would stall.
+          # --max-instances 1: the Gmail sync lock is per process.
+          # --allow-unauthenticated: reachable by Vercel and Cloud Scheduler; every /api/v1
+          #   route still requires X-API-Token.
+          gcloud run deploy "$SERVICE" \
+            --image "$IMAGE" --region "$REGION" \
+            --service-account "$RUNTIME_SA" \
+            --set-secrets "$secrets" --set-env-vars "$envs" \
+            --no-cpu-throttling --min-instances 0 --max-instances 1 \
+            --cpu 1 --memory 512Mi --timeout 300 \
+            --allow-unauthenticated
+          gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)'

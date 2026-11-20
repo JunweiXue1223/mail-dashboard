@@ -1,0 +1,40 @@
+From: Acme Careers <careers@acme.com>
+To: Jun <me@example.com>
+Subject: Interview invitation: Backend Engineer
+Date: Tue, 10 Nov 2026 10:00:00 -0800
+Message-ID: <interview-002@acme.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============2829122082262647038=="
+
+--===============2829122082262647038==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Jun,
+
+Thanks again for applying for the Backend Engineer position at Acme Corp. We'=
+d like to invite you to interview with the platform team.
+Proposed time: 2026-11-14 15:00 (please confirm your availability).
+
+--
+Jane Doe
+Technical Recruiter, Acme
++1 415 555 0100
+
+On Mon, Nov 2, 2026 at 9:12 AM Jun <me@example.com> wrote:
+> Looking forward to it.
+
+--===============2829122082262647038==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><head><style>p{font-family:Arial}</style></head><body><div style=3D"dis=
+play:none;max-height:0">Next steps inside&#8203;&#8203;&#8203;</div><p>Hi Jun=
+,</p><p>Thanks again for applying for the Backend Engineer position at Acme C=
+orp. We'd like to invite you to interview with the platform team.</p><p>Propo=
+sed time: 2026-11-14 15:00</p><img src=3D"https://track.acme.com/o.gif?u=3D12=
+3456789" width=3D"1" height=3D"1"></body></html>
+
+--===============2829122082262647038==--
