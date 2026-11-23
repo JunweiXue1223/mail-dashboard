@@ -12,3 +12,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
+
+# Job tracker (backend/, frontend/)
+.ruff_cache/
+*.egg-info/
+node_modules/
+.next/
