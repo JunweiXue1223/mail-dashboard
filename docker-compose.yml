@@ -1,4 +1,4 @@
-# Local stack for the job tracker (backend/). The Streamlit dashboard does not use it.
+# Local stack for the job tracker backend.
 #   docker compose up -d db redis        # just the infrastructure
 #   docker compose up --build            # infrastructure + API
 services:

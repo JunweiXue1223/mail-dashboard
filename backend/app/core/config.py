@@ -51,8 +51,7 @@ class Settings(BaseSettings):
     max_upload_bytes: int = 5 * 1024 * 1024  # .eml and resume uploads
     max_resume_chars: int = 50_000
 
-    # Gmail sync. Defaults share the Streamlit app's OAuth client and token (same
-    # gmail.readonly scope), so an existing sign-in carries over.
+    # Gmail sync: OAuth client and token live in the repo's data/ (gitignored).
     gmail_credentials_path: Path = REPO_DIR / "data" / "credentials.json"
     gmail_token_path: Path = REPO_DIR / "data" / "token.json"
     gmail_initial_days: int = 14  # first sync (or after history expires) looks back this far
