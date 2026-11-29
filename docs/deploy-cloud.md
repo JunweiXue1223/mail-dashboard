@@ -106,7 +106,7 @@ gh variable set GCP_AR_REPO      -b jobtracker
 gh variable set GCP_RUNTIME_SA   -b "$RUNTIME_SA"
 gh variable set GCP_DEPLOY_SA    -b "$DEPLOY_SA"
 gh variable set GCP_WIF_PROVIDER -b "projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github/providers/github-repo"
-gh variable set DEFAULT_USER_EMAIL -b junweixue1223@gmail.com
+gh variable set DEFAULT_USER_EMAIL -b you@example.com
 gh variable set USE_TAVILY -b true   # 没建 tavily-api-key 就设 false
 ```
 
@@ -157,7 +157,7 @@ gcloud scheduler jobs create http jobtracker-gmail-sync \
    | `BACKEND_URL` | Cloud Run URL（构建时也会用到，改了要重新部署） |
    | `API_TOKEN` | 和 secret `api-token` 相同 |
    | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | 上面新建的 Web client |
-   | `ALLOWED_EMAILS` | `junweixue1223@gmail.com` |
+   | `ALLOWED_EMAILS` | `you@example.com` |
    | `SESSION_SECRET` | `openssl rand -base64 32` |
    | `APP_URL` | `https://<你的域名>`（和 redirect URI 一致） |
 
