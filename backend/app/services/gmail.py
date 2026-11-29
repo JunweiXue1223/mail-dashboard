@@ -1,8 +1,7 @@
 """Read-only Gmail access: OAuth credentials and a small async wrapper over the API.
 
 Scope is gmail.readonly and must stay that way: this app never sends, deletes or
-modifies mail. The token is shared with the Streamlit app by default (same client,
-same scope), so signing in once covers both.
+modifies mail.
 """
 from __future__ import annotations
 
