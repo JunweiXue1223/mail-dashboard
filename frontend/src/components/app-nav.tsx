@@ -64,7 +64,8 @@ function Account() {
 
 export function AppNav() {
   const pathname = usePathname();
-  if (pathname.startsWith("/login")) {
+  // Public pages: no app links or session-backed widgets.
+  if (pathname.startsWith("/login") || pathname.startsWith("/privacy")) {
     return (
       <header className="border-b bg-background/90">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 font-semibold">

@@ -1,6 +1,7 @@
 "use client";
 
 import { LogIn } from "lucide-react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -42,6 +43,11 @@ export function SignInCard() {
           <LogIn />
           Continue with Google
         </a>
+        <p className="text-center text-xs text-muted-foreground">
+          <Link href="/privacy" className="underline underline-offset-4">
+            Privacy policy
+          </Link>
+        </p>
       </CardContent>
     </Card>
   );

@@ -23,6 +23,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except sign-in itself and static assets.
-  matcher: ["/((?!login|api/auth|_next/static|_next/image|favicon.ico).*)"],
+  // Everything except sign-in itself, the public privacy policy, and static assets.
+  matcher: ["/((?!login|privacy|api/auth|_next/static|_next/image|favicon.ico).*)"],
 };
