@@ -69,3 +69,7 @@ npm run gen:api                                          # 后端 API 改动后�
 - 面试准备中的行为题必须引用简历原文，编造的数字会被替换为 `[your figure]`
 - 部署到公网时必须设置 `API_TOKEN`，前端通过 Google 登录 + `ALLOWED_EMAILS` 限制访问
 - **Gemini 免费额度的数据可能被用于改进 Google 产品**，处理私人邮件建议使用付费额度
+
+## License
+
+[MIT](LICENSE)
